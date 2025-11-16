@@ -1,7 +1,7 @@
 @extends('layouts.layout')
 @section('content')
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center  mb-3">
             <h2>Captcha</h2>
             <a href="{{ route('captcha.create') }}" class="btn btn-primary mb-3">Add New</a>
         </div>
@@ -29,7 +29,7 @@
                     <td>{{ $captcha->id }}</td>
                     <td><img style="width: auto;max-height: 60px" alt="{{$captcha->latter}}" src="{{ asset('storage/' . $captcha->image) }}" width="120"></td>
                     <td>{{ $captcha->latter }}</td>
-                    <td>{{ ucfirst($captcha->case) }}</td>
+                    <td>{!! getLatterCaseLabel($captcha->case) !!}</td>
                 </tr>
             @endforeach
             </tbody>
